@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сёгунат — Ритуал в каждой детали</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- ПЕРЕМЕННЫЕ И БАЗА --- */
+        :root {
+            --brand-red: #833736;
+            --brand-sand: #D8C2B7;
+            --bg-light: #F4EFEB; 
+            --dark: #121212;
+            --font-main: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--brand-red);
+            color: var(--brand-sand);
+            overflow-x: hidden;
+            cursor: auto; /* Возвращаем стандартный курсор */
+        }
+
+        /* --- НАВИГАЦИЯ --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 80px;
+            padding: 0 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background-color: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(216, 194, 183, 0.1);
+        }
+
+        .logo-container { 
+            display: flex; 
+            align-items: baseline; 
+            gap: 12px; 
+            cursor: pointer; /* Курсор-указатель */
+            text-decoration: none;
+            color: inherit;
+        }
+        .logo-text { font-size: 20px; font-weight: 600; letter-spacing: 2px; }
+        .logo-jp { font-size: 13px; font-weight: 300; opacity: 0.6; }
+
+        .nav-links { display: flex; gap: 40px; align-items: center; }
+        .nav-links a {
+            color: var(--brand-sand);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover { color: #fff; }
+
+        /* Бургер-меню (скрыто на десктопе) */
+        .burger-menu {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 101;
+            padding: 5px;
+        }
+        .burger-menu span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background-color: var(--brand-sand);
+            transition: all 0.3s ease;
+        }
+
+        /* Мобильное меню */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100vh;
+            background-color: rgba(18, 18, 18, 0.98);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            transition: right 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            z-index: 99;
+        }
+        .mobile-menu.active {
+            right: 0;
+        }
+        .mobile-menu a {
+            color: var(--brand-sand);
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            transition: color 0.3s;
+        }
+        .mobile-menu a:hover { color: #fff; }
+
+        /* --- HERO СЕКЦИЯ --- */
+        .hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            scroll-margin-top: 80px; /* Отступ для фиксированной навигации */
+        }
+
+        .enso-image-wrapper {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100vmin; 
+            height: 100vmin;
+            z-index: 1;
+            pointer-events: none;
+            animation: rotateEnso 150s linear infinite;
+        }
+
+        .enso-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; 
+            mix-blend-mode: multiply;
+            filter: contrast(220%) brightness(25%) grayscale(10%);
+            transform: scale(2.2); 
+            drop-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        @keyframes rotateEnso {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px; 
+            width: 100%;
+        }
+
+        .hero-subtitle { 
+            font-size: 14px; 
+            letter-spacing: 8px; 
+            text-transform: uppercase; 
+            font-weight: 400; 
+        }
+        
+        .hero-title { 
+            font-size: 7vw; 
+            font-weight: 300; 
+            letter-spacing: 8px; 
+            line-height: 1; 
+            text-transform: uppercase; 
+        }
+
+        .hero-btn {
+            margin-top: 10px;
+            display: inline-block;
+            padding: 20px 50px; 
+            border: 1px solid var(--brand-sand);
+            color: var(--brand-sand);
+            text-decoration: none;
+            font-size: 13px; 
+            letter-spacing: 3px; 
+            text-transform: uppercase;
+            transition: all 0.4s ease;
+            background: transparent;
+        }
+        .hero-btn:hover { background-color: var(--brand-sand); color: var(--brand-red); }
+
+        /* --- БЕГУЩАЯ СТРОКА --- */
+        .marquee {
+            background-color: var(--dark);
+            color: var(--brand-red);
+            padding: 25px 0;
+            overflow: hidden;
+            display: flex;
+            white-space: nowrap;
+            border-top: 1px solid rgba(216, 194, 183, 0.1);
+            border-bottom: 1px solid rgba(216, 194, 183, 0.1);
+        }
+
+        .marquee-content { display: flex; animation: marquee 20s linear infinite; }
+        .marquee-content span {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            color: var(--brand-sand);
+        }
+        .marquee-content span::after { content: '●'; margin-left: 80px; font-size: 12px; color: var(--brand-red); }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* --- BENTO GRID (ФИЛОСОФИЯ) --- */
+        .section-padding { padding: 120px 5%; }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .bento-item {
+            background-color: var(--brand-sand);
+            border-radius: 24px;
+            padding: 50px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .bento-item:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+        
+        .bento-item.large { grid-column: span 2; grid-row: span 2; padding: 0; }
+        .bento-item.large img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 30%; 
+            transition: transform 0.8s ease;
+        }
+        .bento-item.large:hover img { transform: scale(1.03); }
+        .bento-item.large:hover { box-shadow: none; }
+
+        .bento-item h2 { font-size: 32px; font-weight: 500; color: var(--dark); margin-bottom: 20px; line-height: 1.1; }
+        .bento-item p { font-size: 16px; color: #333; line-height: 1.6; }
+        
+        .bento-item.accent { background-color: var(--dark); color: var(--brand-sand); }
+        .bento-item.accent h2 { color: var(--brand-sand); }
+        .bento-item.accent p { color: rgba(216, 194, 183, 0.85); font-size: 17px; }
+        
+        .bento-number {
+            font-size: 80px; font-weight: 600; color: var(--brand-red);
+            opacity: 0.15; position: absolute; bottom: 20px; right: 30px; line-height: 1;
+        }
+
+        /* --- МЕНЮ --- */
+        .menu-section {
+            background-color: var(--dark);
+            padding: 120px 5%;
+            border-radius: 40px 40px 0 0;
+        }
+
+        .menu-inner { max-width: 1400px; margin: 0 auto; }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 60px;
+            border-bottom: 1px solid rgba(216, 194, 183, 0.2);
+            padding-bottom: 30px;
+        }
+
+        .menu-header h2 { font-size: 4rem; font-weight: 300; color: var(--brand-sand); line-height: 1; }
+        .menu-header p { color: var(--brand-sand); opacity: 0.5; letter-spacing: 2px; text-transform: uppercase; font-size: 12px; }
+
+        .menu-categories-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 60px 80px;
+        }
+
+        .menu-category h3 {
+            font-size: 16px;
+            color: var(--brand-red);
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(131, 55, 54, 0.4);
+            padding-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .menu-category h3 span { opacity: 0.5; font-weight: 400; }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 15px 0;
+            transition: all 0.3s ease;
+            border-bottom: 1px dashed rgba(216, 194, 183, 0.1);
+        }
+
+        .menu-item:hover {
+            padding-left: 10px;
+            background-color: rgba(216, 194, 183, 0.03);
+            border-bottom-color: rgba(131, 55, 54, 0.4);
+        }
+
+        .menu-item-name { font-size: 16px; color: var(--brand-sand); font-weight: 400; }
+        .menu-item-price { font-size: 16px; color: var(--brand-sand); font-weight: 600; white-space: nowrap; margin-left: 20px; }
+
+        /* --- СИГНАТУРНЫЙ НАПИТОК --- */
+        .signature-section {
+            background-color: var(--brand-red);
+            padding: 120px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .signature-section::before {
+            content: '';
+            position: absolute;
+            left: -10%;
+            top: -20%;
+            width: 600px;
+            height: 600px;
+            border: 1px solid rgba(216, 194, 183, 0.1);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .signature-content { max-width: 1200px; display: flex; align-items: center; gap: 80px; position: relative; z-index: 2; }
+        .signature-text { flex: 1; }
+        .signature-text h2 { font-size: 3.5rem; font-weight: 300; margin-bottom: 20px; line-height: 1.1; }
+        .signature-text p { font-size: 18px; opacity: 0.8; margin-bottom: 40px; line-height: 1.6; }
+        
+        .signature-btn {
+            display: inline-block;
+            padding: 16px 40px;
+            border: 1px solid var(--brand-sand);
+            color: var(--brand-sand);
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.4s ease;
+        }
+        .signature-btn:hover { background-color: var(--brand-sand); color: var(--brand-red); }
+
+        .signature-image-wrapper {
+            flex: 1;
+            height: 500px;
+            border-radius: 24px;
+            overflow: hidden; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .signature-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.6s ease;
+        }
+
+        .signature-image-wrapper:hover img {
+            transform: scale(1.05); 
+        }
+
+        /* --- ГАЛЕРЕЯ --- */
+        .gallery-section { padding: 120px 5%; background-color: var(--bg-light); }
+        .gallery-title { text-align: center; font-size: 3rem; color: var(--brand-red); margin-bottom: 60px; font-weight: 400; }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 300px;
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item { border-radius: 20px; overflow: hidden; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .gallery-item:hover img { transform: scale(1.05); }
+
+        .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+        .gallery-item:nth-child(2) { grid-column: span 2; grid-row: span 1; }
+        .gallery-item:nth-child(3) { grid-column: span 1; grid-row: span 1; }
+        .gallery-item:nth-child(4) { grid-column: span 1; grid-row: span 1; }
+
+        /* --- ОТЗЫВЫ --- */
+        .reviews-section {
+            padding: 120px 5%;
+            background-color: var(--bg-light);
+        }
+        .reviews-inner { max-width: 1400px; margin: 0 auto; }
+        .reviews-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 60px;
+            border-bottom: 1px solid rgba(131, 55, 54, 0.2);
+            padding-bottom: 30px;
+        }
+        .reviews-header h2 { font-size: 3rem; color: var(--brand-red); font-weight: 400; }
+        .reviews-header a {
+            color: var(--brand-red);
+            font-size: 14px;
+            text-decoration: none;
+            border-bottom: 1px solid var(--brand-red);
+            padding-bottom: 2px;
+            transition: opacity 0.3s;
+        }
+        .reviews-header a:hover { opacity: 0.7; }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .review-card {
+            background-color: var(--dark);
+            color: #fff;
+            padding: 40px;
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s, border-color 0.4s;
+        }
+        
+        .review-card::before {
+            content: '“';
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            font-size: 150px;
+            font-family: serif;
+            color: rgba(255,255,255,0.03);
+            line-height: 1;
+        }
+        
+        .review-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border-color: rgba(131, 55, 54, 0.6);
+        }
+
+        .review-stars { color: var(--brand-red); font-size: 18px; margin-bottom: 20px; letter-spacing: 2px; }
+        .review-text { font-size: 15px; color: rgba(255,255,255,0.8); line-height: 1.6; margin-bottom: 30px; font-style: italic; position: relative; z-index: 1; }
+        .review-author { display: flex; align-items: center; gap: 15px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; position: relative; z-index: 1; }
+        .review-avatar {
+            width: 44px; height: 44px; background-color: var(--brand-sand); color: var(--dark);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 16px;
+        }
+        .review-name { font-size: 14px; font-weight: 600; color: #fff; }
+        .review-date { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 4px; }
+
+        /* --- ЛОКАЦИЯ --- */
+        .location-section {
+            background-color: var(--bg-light);
+            padding: 0 5% 120px;
+        }
+        .location-box {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: var(--brand-red);
+            border-radius: 40px;
+            display: flex;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(131, 55, 54, 0.2);
+            min-height: 400px;
+        }
+        
+        .location-content {
+            flex: 1;
+            padding: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+        .location-box h2 { font-size: 3.5rem; font-weight: 300; margin-bottom: 20px; line-height: 1.1; }
+        .location-box p { font-size: 18px; opacity: 0.8; line-height: 1.6; margin-bottom: 40px; }
+        
+        .location-btn {
+            align-self: flex-start;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 18px 40px;
+            background-color: var(--brand-sand);
+            color: var(--brand-red);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 50px;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        .location-btn svg { width: 18px; height: 18px; fill: currentColor; }
+        .location-btn:hover { background-color: #fff; transform: scale(1.05); }
+
+        .location-visual {
+            flex: 1;
+            background-color: #1a1a1a;
+            position: relative;
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(131, 55, 54, 0.2) 0%, transparent 60%),
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 30px 30px, 30px 30px;
+            border-left: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .map-pin {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background-color: var(--brand-red);
+            border-radius: 50% 50% 50% 0;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(131, 55, 54, 0.5);
+            animation: pulsePin 2s infinite;
+        }
+        
+        .map-pin::after {
+            content: 'S';
+            transform: rotate(45deg);
+            color: var(--brand-sand);
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        @keyframes pulsePin {
+            0% { box-shadow: 0 0 0 0 rgba(131, 55, 54, 0.6); }
+            70% { box-shadow: 0 0 0 30px rgba(131, 55, 54, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(131, 55, 54, 0); }
+        }
+
+        /* --- ПОДВАЛ --- */
+        footer {
+            background-color: var(--dark);
+            color: var(--brand-sand);
+            padding: 80px 5% 40px;
+            border-top: 1px solid rgba(216, 194, 183, 0.1);
+        }
+
+        .footer-content { max-width: 1400px; margin: 0 auto; }
+        .footer-top {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            margin-bottom: 80px; padding-bottom: 40px; border-bottom: 1px solid rgba(216, 194, 183, 0.1);
+        }
+        .footer-logo { font-size: 24px; font-weight: 600; letter-spacing: 2px; color: var(--brand-sand); }
+        .footer-nav { display: flex; gap: 30px; }
+        .footer-nav a { color: var(--brand-sand); text-decoration: none; font-size: 13px; opacity: 0.7; transition: opacity 0.3s; }
+        .footer-nav a:hover { opacity: 1; }
+        .footer-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+        .footer-info-block h3 { font-size: 14px; font-weight: 500; opacity: 0.5; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; }
+        .footer-info-block p { font-size: 18px; line-height: 1.6; color: #fff; }
+        .footer-bottom {
+            display: flex; justify-content: space-between; align-items: center;
+            padding-top: 30px; border-top: 1px solid rgba(216, 194, 183, 0.1); font-size: 13px; color: var(--brand-sand);
+        }
+        .footer-year { opacity: 0.6; }
+        .footer-credits { opacity: 0.5; font-size: 12px; letter-spacing: 0.5px;}
+
+        /* --- АНИМАЦИИ --- */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- АДАПТИВНОСТЬ --- */
+        @media (max-width: 1024px) {
+            .bento-grid { grid-template-columns: 1fr 1fr; }
+            .bento-item.large { grid-column: span 2; }
+            .menu-categories-grid { grid-template-columns: 1fr; gap: 40px; }
+            .signature-content { flex-direction: column; }
+            .signature-image-wrapper { width: 100%; height: 300px; }
+            
+            .location-box { flex-direction: column; }
+            .location-content { padding: 50px; text-align: center; }
+            .location-btn { align-self: center; }
+            .location-visual { height: 300px; border-left: none; border-top: 1px solid rgba(255,255,255,0.05); }
+            
+            .footer-top { flex-direction: column; gap: 30px; }
+            .footer-info-grid { grid-template-columns: 1fr; gap: 30px; }
+        }
+
+        @media (max-width: 768px) {
+            /* Показываем бургер, скрываем десктопные ссылки */
+            .nav-links { display: none; }
+            .burger-menu { display: flex; }
+
+            .hero-subtitle { font-size: 10px; letter-spacing: 4px; }
+            .hero-title { font-size: 12vw; letter-spacing: 4px; } 
+            .hero-btn { padding: 15px 30px; font-size: 11px; }
+            .hero-content { gap: 25px; }
+            
+            .enso-image-wrapper { width: 120vmin; height: 120vmin; }
+            .enso-image-wrapper img { transform: scale(1.8); } 
+            .bento-grid { grid-template-columns: 1fr; }
+            .bento-item.large { grid-column: span 1; height: 400px; }
+            .menu-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+            .menu-header h2 { font-size: 3rem; }
+            .gallery-grid { grid-template-columns: 1fr; grid-auto-rows: 250px; }
+            .gallery-item { grid-column: span 1 !important; grid-row: span 1 !important; }
+            .reviews-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+            .footer-nav { flex-direction: column; gap: 15px; }
+            .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+            
+            .location-content { padding: 40px 20px; }
+            .location-box h2 { font-size: 2.5rem; }
+            .location-btn { padding: 15px 30px; font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <nav>
+        <a href="#hero" class="logo-container" id="logoLink">
+            <div class="logo-text">СЁГУНАТ</div>
+            <div class="logo-jp">喫茶店</div>
+        </a>
+        <div class="nav-links">
+            <a href="#about">Философия</a>
+            <a href="#menu">Меню</a>
+            <a href="#gallery">Атмосфера</a>
+            <a href="#reviews">Отзывы</a>
+            <a href="#contacts">Контакты</a>
+        </div>
+
+        <!-- Бургер-меню для мобильных -->
+        <div class="burger-menu" id="burgerMenu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Мобильное меню -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#about">Философия</a>
+        <a href="#menu">Меню</a>
+        <a href="#gallery">Атмосфера</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+    </div>
+
+    <header class="hero" id="hero">
+        <div class="enso-image-wrapper">
+            <img src="enso.png" alt="Каллиграфический круг">
+        </div>
+        <div class="hero-content">
+            <div class="hero-subtitle">Ритуал в каждой детали</div>
+            <h1 class="hero-title">СЁГУНАТ</h1>
+            <a href="#menu" class="hero-btn">Смотреть меню</a>
+        </div>
+    </header>
+
+    <div class="marquee">
+        <div class="marquee-content">
+            <span>Японская эстетика</span>
+            <span>Спешелти кофе</span>
+            <span>Церемония матча</span>
+            <span>Японская эстетика</span>
+            <span>Спешелти кофе</span>
+            <span>Церемония матча</span>
+        </div>
+    </div>
+
+    <section class="section-padding" id="about">
+        <div class="bento-grid reveal">
+            <div class="bento-item large">
+                <img src="coffe.png" alt="Интерьер кофейни Сёгунат">
+            </div>
+            
+            <div class="bento-item">
+                <div>
+                    <h2>Место силы</h2>
+                    <p>«Сёгунат» — это пространство, где восточный минимализм встречается с современным ритмом.</p>
+                </div>
+                <div class="bento-number">01</div>
+            </div>
+
+            <div class="bento-item accent">
+                <div>
+                    <h2 style="font-style: italic;">«Искусство чаепития — это искусство наслаждаться моментом»</h2>
+                    <p>Мы перенесли принципы японской чайной церемонии в культуру кофе.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+        <div class="menu-inner">
+            <div class="menu-header reveal">
+                <h2>Наши<br>ритуалы</h2>
+                <p>Тщательно подобранные ингредиенты</p>
+            </div>
+            
+            <div class="menu-categories-grid">
+                <div class="menu-category reveal">
+                    <h3>Чёрный кофе <span>(01)</span></h3>
+                    <div class="menu-item"><span class="menu-item-name">Эспрессо</span><span class="menu-item-price">209 ₽</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Американо 0.2</span><span class="menu-item-price">219 ₽</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Фильтр кофе 0.2</span><span class="menu-item-price">199 ₽</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Фильтр кофе 0.3</span><span class="menu-item-price">269 ₽</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Фильтр кофе 0.4</span><span class="menu-item-price">359 ₽</span></div>
+                </div>
+
+                <div class="menu-category reveal" style="transition-delay: 0.1s;">
+                    <h3>Классический кофе <span>(02)</span></h3>
+                    <div class="menu-item"><span class="menu-item-name">Флэт Уайт</span><span class="menu-item-price">289 ₽</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Капучино 0.2</span><span class="menu-item-price">329 ₽</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Капучино 0.4</span><span class="menu-item-price">359 ₽</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Латте 0.3</span><span class="menu-item-price">299 ₽</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Латте 0.4</span><span class="menu-item-price">349 ₽</span></div>
+                </div>
+
+                <div class="menu-category reveal" style="transition-delay: 0.2s;">
+                    <h3>Авторские напитки <span>(03)</span></h3>
+                    <div class="menu-item"><span class="menu-item-name">Зелёный Сёгун</span><span class="menu-item-price">359 ₽</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Арахисовый десерт</span><span class="menu-item-price">359 ₽</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Латте лава</span><span class="menu-item-price">359 ₽</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Латте солёная карамель</span><span class="menu-item-price">359 ₽</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Имбирный пряник</span><span class="menu-item-price">359 ₽</span></div>
+                </div>
+
+                <div class="menu-category reveal" style="transition-delay: 0.3s;">
+                    <h3>Матча напитки <span>(04)</span></h3>
+                    <div class="menu-item"><span class="menu-item-name">Матча-латте 0.3</span><span class="menu-item-price">339 ₽</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Матча-латте 0.4</span><span class="menu-item-price">389 ₽</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Матча-Ваниль</span><span class="menu-item-price">359 ₽</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Матча-Лаванда</span><span class="menu-item-price">359 ₽</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Ходзича Восток</span><span class="menu-item-price">359 ₽</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="signature-section reveal">
+        <div class="signature-content">
+            <div class="signature-text">
+                <h2>Зелёный<br>Сёгун</h2>
+                <p>Наш главный авторский ритуал. Идеальный баланс бодрости, японской философии и неожиданных вкусовых сочетаний. Попробуйте то, с чего начинается знакомство с «Сёгунатом».</p>
+                <a href="#menu" class="signature-btn">В меню</a>
+            </div>
+            <div class="signature-image-wrapper">
+                <img src="photo4.webp" alt="Зелёный Сёгун">
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery-section" id="gallery">
+        <h2 class="gallery-title reveal">Атмосфера</h2>
+        <div class="gallery-grid reveal">
+            <div class="gallery-item"><img src="photo1.webp" alt="Атмосфера 1"></div>
+            <div class="gallery-item"><img src="photo2.webp" alt="Атмосфера 2"></div>
+            <div class="gallery-item"><img src="photo3.webp" alt="Атмосфера 3"></div>
+            <div class="gallery-item"><img src="photo5.webp" alt="Атмосфера 5"></div>
+        </div>
+    </section>
+
+    <section class="reviews-section" id="reviews">
+        <div class="reviews-inner">
+            <div class="reviews-header reveal">
+                <h2>Что о нас говорят</h2>
+                <a href="https://yandex.ru/maps/org/syogunat/61575007092/reviews/?ll=50.151879%2C53.206389&z=15.85" target="_blank">Все отзывы на Яндекс.Картах →</a>
+            </div>
+            <div class="reviews-grid">
+                <!-- Отзыв 1 (Виктория Леонидова) -->
+                <div class="review-card reveal">
+                    <div>
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">«Приятный интерьер, чистое светлое помещение. Кофе и десерты вкусные, персонал вежливый. Брали два медовика, очень нежные, порции по размеру самое то.»</p>
+                    </div>
+                    <div class="review-author">
+                        <div class="review-avatar">В</div>
+                        <div>
+                            <div class="review-name">Виктория Леонидова</div>
+                            <div class="review-date">25.08.2026</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Отзыв 2 (Екатерина Кафтанатина) -->
+                <div class="review-card reveal" style="transition-delay: 0.1s;">
+                    <div>
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">«Очень-очень вкусный кофе приветливый персонал, рассказали про их ассортимент)»</p>
+                    </div>
+                    <div class="review-author">
+                        <div class="review-avatar">Е</div>
+                        <div>
+                            <div class="review-name">Екатерина Кафтанатина</div>
+                            <div class="review-date">08.09.2026</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Отзыв 3 (Ангелина) -->
+                <div class="review-card reveal" style="transition-delay: 0.2s;">
+                    <div>
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">«Посетили на днях это клевое место! Вкусно, уютно и быстро все отдали. Спасибо большое Будем приходить снова»</p>
+                    </div>
+                    <div class="review-author">
+                        <div class="review-avatar">А</div>
+                        <div>
+                            <div class="review-name">Ангелина</div>
+                            <div class="review-date">25.08.2026</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Отзыв 4 (Мария Р.) -->
+                <div class="review-card reveal" style="transition-delay: 0.3s;">
+                    <div>
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">«Очень эстетичная кофейня с вкусным кофе и десертами. Спасибо что открылись!»</p>
+                    </div>
+                    <div class="review-author">
+                        <div class="review-avatar">М</div>
+                        <div>
+                            <div class="review-name">Мария Р.</div>
+                            <div class="review-date">24.08.2026</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Отзыв 5 (Валентин Сульянов) -->
+                <div class="review-card reveal" style="transition-delay: 0.4s;">
+                    <div>
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">«Хорошее место, вежливый персонал, интересная атмосфера. Рекомендую к посещению обязательно!»</p>
+                    </div>
+                    <div class="review-author">
+                        <div class="review-avatar">В</div>
+                        <div>
+                            <div class="review-name">Валентин Сульянов</div>
+                            <div class="review-date">24.08.2026</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Отзыв 6 (le chat) -->
+                <div class="review-card reveal" style="transition-delay: 0.5s;">
+                    <div>
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">«По еде: хороший баланс вкусов, понравились и кофе, и десерт. Умеренная сладость, чистые естественные вкусы, без фоновых эффектов ради эффектов и химозных добавок.»</p>
+                    </div>
+                    <div class="review-author">
+                        <div class="review-avatar">Л</div>
+                        <div>
+                            <div class="review-name">le chat</div>
+                            <div class="review-date">28.08.2026</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="location-section reveal">
+        <div class="location-box">
+            <div class="location-content">
+                <h2>Ждем вас<br>в гости</h2>
+                <p>г. Самара, Московское ш., 3<br>Ежедневно с 07:00 до 22:00</p>
+                <a href="https://yandex.ru/maps/?text=Самара, Московское шоссе, 3" target="_blank" class="location-btn">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11.5C10.62 11.5 9.5 10.38 9.5 9C9.5 7.62 10.62 6.5 12 6.5C13.38 6.5 14.5 7.62 14.5 9C14.5 10.38 13.38 11.5 12 11.5Z" fill="currentColor"/>
+                    </svg>
+                    Построить маршрут
+                </a>
+            </div>
+            <div class="location-visual">
+                <div class="map-pin"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacts">
+        <div class="footer-content">
+            <div class="footer-top">
+                <div class="footer-logo">СЁГУНАТ</div>
+                <div class="footer-nav">
+                    <a href="#about">Философия</a>
+                    <a href="#menu">Меню</a>
+                    <a href="#gallery">Атмосфера</a>
+                    <a href="#reviews">Отзывы</a>
+                </div>
+            </div>
+
+            <div class="footer-info-grid">
+                <div class="footer-info-block">
+                    <h3>Адрес</h3>
+                    <p>г. Самара,<br>Московское шоссе, 3</p>
+                </div>
+                <div class="footer-info-block">
+                    <h3>Время работы</h3>
+                    <p>Ежедневно<br>с 07:00 до 22:00</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-year">© 2026 КОФЕЙНЯ «СЁГУНАТ»</div>
+                <div class="footer-credits">Дизайн Олеся Зеленцова</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Анимация появления
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // 2. Логика бургер-меню
+        const burgerMenu = document.getElementById('burgerMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+
+        burgerMenu.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            // Анимация иконки бургера (крестик)
+            burgerMenu.classList.toggle('active');
+            if (burgerMenu.classList.contains('active')) {
+                burgerMenu.children[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+                burgerMenu.children[1].style.opacity = '0';
+                burgerMenu.children[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+            } else {
+                burgerMenu.children[0].style.transform = 'none';
+                burgerMenu.children[1].style.opacity = '1';
+                burgerMenu.children[2].style.transform = 'none';
+            }
+        });
+
+        // Закрытие меню при клике на ссылку
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                burgerMenu.classList.remove('active');
+                burgerMenu.children[0].style.transform = 'none';
+                burgerMenu.children[1].style.opacity = '1';
+                burgerMenu.children[2].style.transform = 'none';
+            });
+        });
+
+        // 3. Клик по логотипу для скролла наверх
+        const logoLink = document.getElementById('logoLink');
+        logoLink.addEventListener('click', (e) => {
+            e.preventDefault(); // Предотвращаем стандартный переход
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
